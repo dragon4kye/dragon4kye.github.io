@@ -1,0 +1,926 @@
+<!DOCTYPE html><script>setInterval(()=>{[...document.body.childNodes].forEach(n=>{if(n.nodeType==3&&/poses|setInterval|وضع التنين|\{i\+1\}|^\s*ع\s*$/.test(n.textContent))n.remove()});document.querySelectorAll('button').forEach(b=>{if((b.getAttribute('onclick')||'').includes('DragonPose')||b.textContent.includes('{i+1}'))b.remove()});document.querySelectorAll('*').forEach(e=>{if(e.children.length==0&&e.textContent.trim()=='باقات VIP'){e.style.color='#FFD700';e.style.textShadow='0 0 10px #FFD700,0 0 25px #FFAA00';e.style.fontWeight='bold'}})},300)</script><html lang="ar" dir="rtl">  <head><script>setInterval(()=>{document.querySelectorAll('div').forEach(d=>{if(d.textContent.includes('وضع التنين')&&d.textContent.length<30)d.remove()})},300)</script><script>window.alert=function(){};</script><script>window.alert=function(){};</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DRAGON STORE</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#070707;color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#000;border-bottom:2px solid #c9a227;position:sticky;top:0;z-index:9}
+.logo{font-size:22px;font-weight:900;color:#c9a227}
+.dragon{display:inline-flex;width:52px;height:52px;border:2px solid #c9a227;border-radius:50%;background:#1a0000;align-items:center;justify-content:center;font-size:34px;vertical-align:middle;box-shadow:0 0 16px #c9a227}
+.cart{background:#c9a227;border:0;color:#000;padding:11px 18px;border-radius:25px;font-weight:900}
+.sal{background:#8b0000;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold}
+.sal span{display:inline-block;animation:m 12s linear infinite}
+@keyframes m{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.banner{margin:15px;border:2px solid #c9a227;border-radius:20px;overflow:hidden;position:relative;display:none}
+.banner.on{display:block;animation:f 1s}
+@keyframes f{from{opacity:0}to{opacity:1}}
+.banner img{width:100%;height:190px;object-fit:cover;display:block}
+.banner div{position:absolute;inset:0;background:linear-gradient(to left,rgba(0,0,0,.9),transparent);padding:28px}
+.banner h2{color:#c9a227;margin:0}
+h2.sec{text-align:center;color:#c9a227;margin:28px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:#141414;border:1px solid #c9a227;border-radius:18px;padding:12px;text-align:center}
+.card img{width:100%;height:110px;object-fit:cover;border-radius:12px}
+.old{color:#999;text-decoration:line-through}
+.price{color:#fff;background:linear-gradient(135deg,#b30000,#ff3b30);display:inline-block;padding:7px 18px;border-radius:20px;font-weight:900;font-size:20px;margin:8px}
+.add{width:100%;background:#c9a227;color:#000;border:0;padding:13px;border-radius:14px;font-size:17px;font-weight:900}
+.review{background:#fff;color:#111;margin:12px;padding:18px;border-radius:18px;text-align:center}
+.stars{color:#c9a227;font-size:24px;letter-spacing:4px}
+.wa{position:fixed;bottom:20px;left:20px;width:68px;height:68px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:99;border:3px solid #fff;box-shadow:0 5px 20px rgba(37,211,102,.7)}
+.wa svg{width:40px;height:40px;fill:#fff}
+footer{text-align:center;padding:25px;color:#aaa;line-height:2}
+</style></head><body>
+<header><button class="cart">🛒 السلة <span id="c">0</span></button><div class="logo"><span class="dragon">🐲</span> DRAGON</div><div style="font-size:26px">☰</div></header>
+<div class="sal"><span>لا تنسى الصلاة على النبي ﷺ &nbsp;&nbsp;&nbsp; لا تنسى الصلاة على النبي ﷺ &nbsp;&nbsp;&nbsp; لا تنسى الصلاة على النبي ﷺ</span></div>
+<div class="banner on"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=900"><div><h2>أفلام ومسلسلات</h2><p>شاهد كل حصري وبدون تقطيع</p></div></div>
+<div class="banner"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900"><div><h2>جميع المباريات</h2><p>مباشرة من الملعب إلى شاشتك</p></div></div>
+<div class="banner"><img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=900"><div><h2>عالم من الترفيه</h2><p>شاهد ما تحب وقت ما تحب</p></div></div>
+<div id="app"></div>
+<h2 class="sec">آراء العملاء</h2>
+<div class="review"><b>أحمد الغامدي</b><p>صراحة أشكركم على هذي الاشتراكات</p><div class="stars">★★★★★</div></div>
+<div class="review"><b>سالم القحطاني</b><p>متجر ممتاز وتعاملت معهم مرتين وكله تمام</p><div class="stars">★★★★★</div></div>
+<div class="review"><b>أحمد الجهني</b><p>ممتاز جداً والمسؤولين متفاعلين، أنصح بالاشتراك</p><div class="stars">★★★★★</div></div>
+<div class="review"><b>لين الفيفي</b><p>اشتراك جبار جوده وصفاوه وثبات بالبث</p><div class="stars">★★★★★</div></div>
+<footer>كأس العالم 🏆<br>باقات VIP<br>فالكون<br>باقات عادية<br>آراء العملاء<br>سياسة الاسترجاع<br>© DRAGON STORE 2026</footer>
+<a class="wa" target="_blank" href="https://wa.me/966576803672"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.3.8-1.6 1.5-2.2 1.6-.6 0-1.3.3-4.3-.9-3.6-1.5-5.9-5.1-6.1-5.4-.2-.2-1.4-1.9-1.4-3.6s.9-2.6 1.2-2.9c.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6l1.1 2.7c.1.2.2.5 0 .8l-.5.7-.5.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.1.6.1.8-.2l1.2-1.4c.3-.3.5-.3.9-.2l2.6 1.2c.4.2.7.3.8.5 0 .1 0 .8-.3 1.6z"/></svg></a>
+<script>
+let n=0;function add(){n++;document.getElementById('c').textContent=n;void('تمت الإضافة للسلة 🛒')}
+let b=document.querySelectorAll('.banner'),cur=0;
+setInterval(()=>{b[cur].classList.remove('on');cur=(cur+1)%b.length;b[cur].classList.add('on')},3000);
+const img='https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600';
+const data=[
+['عروض جديدة وحصرية 🔥',[['باقة VIP سنة + 6 شهور مجاناً - جهاز واحد',144,249],['باقة VIP سنة + 6 شهور مجاناً - جهازين',244,399]]],
+['فالكون',[['اشتراك فالكون سنة - جهاز واحد',99,0],['اشتراك فالكون سنتين - جهاز واحد',149,0],['اشتراك فالكون سنة - جهازين',150,0]]],
+['باقات VIP',[['اشتراك VIP لمدة 15 شهر - جهاز واحد',139,299],['اشتراك VIP لمدة 15 شهر - جهازين',199,449],['اشتراك VIP سنة - جهاز واحد',99,199],['اشتراك VIP سنة - جهازين',150,289]]],
+['الباقات العادية',[['اشتراك سنة + 6 شهور مجاناً - جهاز واحد',79,0],['اشتراك سنة + 6 شهور مجاناً - جهازين',149,0]]]
+];
+let h='';data.forEach(s=>{h+='<h2 class="sec">'+s[0]+'</h2><div class="grid">';
+s[1].forEach(p=>{h+='<div class="card"><img src="'+img+'"><p>'+p[0]+'</p>'+(p[2]?'<div class="old">'+p[2]+' ر.س</div>':'')+'<div><span class="price">'+p[1]+' ر.س</span></div><button class="add" onclick="add()">🛒 أضف للسلة</button></div>'});
+h+='</div>'});document.getElementById('app').innerHTML=h;
+</script></body></html><style>
+body{background:#0b1026!important}
+header{background:#0b1026!important;border-bottom:2px solid #00d4ff!important}
+.logo{color:#fff!important}
+.cart{background:linear-gradient(135deg,#00d4ff,#7c3aed)!important;color:#fff!important}
+.sal{background:linear-gradient(90deg,#7c3aed,#00d4ff)!important;color:#fff!important}
+.banner{border:2px solid #00d4ff!important}
+.banner h2{color:#00d4ff!important}
+h2.sec{color:#00d4ff!important}
+.card{background:#151b3d!important;border:1px solid #2a3570!important}
+.price{background:linear-gradient(135deg,#00d4ff,#7c3aed)!important;color:#fff!important;box-shadow:0 4px 16px rgba(0,212,255,.5)!important}
+.add{background:linear-gradient(135deg,#00e5a0,#00d4ff)!important;color:#04121f!important}
+footer{color:#8b93b8!important}
+</style>
+<script>
+document.querySelector('.logo').innerHTML='<span style="display:inline-flex;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#00d4ff,#7c3aed);align-items:center;justify-content:center;font-size:26px;color:#fff;box-shadow:0 0 18px rgba(0,212,255,.7);vertical-align:middle">▶</span> <span style="background:linear-gradient(90deg,#00d4ff,#a78bfa);-webkit-background-clip:text;color:transparent;font-weight:900">DRAGON TV</span> <span style="background:#ff2e63;color:#fff;padding:3px 9px;border-radius:8px;font-size:15px;vertical-align:middle">4K</span>';
+</script><style>
+.cart{background:linear-gradient(135deg,#6aa8e8,#9a8ce8)!important;box-shadow:none!important}
+.price{background:linear-gradient(135deg,#6aa8e8,#9a8ce8)!important;box-shadow:0 3px 10px rgba(106,168,232,.35)!important}
+.add{background:linear-gradient(135deg,#8fd8c2,#8fc7e8)!important;color:#10202e!important}
+.sal{background:linear-gradient(90deg,#9a8ce8,#6aa8e8)!important}
+.banner{border-color:#6aa8e8!important}
+.banner h2,h2.sec{color:#8fc7e8!important}
+</style>
+<script>
+document.querySelectorAll('.banner')[2].querySelector('img').src='https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=900';
+</script><style>
+.price{background:linear-gradient(135deg,#b8912f,#f0d27a)!important;color:#000!important;box-shadow:0 3px 12px rgba(212,175,55,.4)!important}
+.sal{background:#000!important;color:#f0d27a!important;border-top:1px solid #d4af37;border-bottom:1px solid #d4af37}
+h2.sec{color:#f0d27a!important}
+.wa{width:auto!important;height:56px!important;border-radius:30px!important;padding:0 20px!important;gap:9px;background:linear-gradient(135deg,#1ebe5d,#25d366)!important;color:#fff!important;text-decoration:none!important;font-weight:900;font-size:16px;border:2px solid rgba(255,255,255,.85)!important;box-shadow:0 6px 20px rgba(37,211,102,.45)!important}
+.wa svg{width:30px!important;height:30px!important}
+.wa::after{content:"تواصل واتساب"}
+</style><style>
+@keyframes pulsePrice{
+0%,100%{transform:scale(1);box-shadow:0 3px 12px rgba(212,175,55,.35)}
+50%{transform:scale(1.07);box-shadow:0 5px 22px rgba(212,175,55,.75)}
+}
+@keyframes pulseAdd{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.035)}
+}
+.price{animation:pulsePrice 1.8s ease-in-out infinite!important}
+.add{animation:pulseAdd 1.8s ease-in-out infinite!important}
+</style>
+<script>
+let k=document.querySelectorAll('.logo span')[2];
+k.style.background='linear-gradient(135deg,#00d4ff,#7c3aed)';
+k.style.color='#fff';
+k.style.boxShadow='0 0 14px rgba(0,212,255,.65)';
+</script><style>
+.price{background:linear-gradient(135deg,#9a9da3,#5c3a21)!important;color:#fff!important;box-shadow:0 3px 14px rgba(92,58,33,.55)!important}
+@keyframes goldShine{
+0%,100%{transform:scale(1);filter:brightness(1);box-shadow:0 0 10px rgba(255,200,0,.6)}
+50%{transform:scale(1.15);filter:brightness(1.45);box-shadow:0 0 26px rgba(255,215,0,1)}
+}
+</style>
+<script>
+let k2=document.querySelectorAll('.logo span')[2];
+k2.style.background='linear-gradient(135deg,#ffdf00,#ffb700)';
+k2.style.color='#000';
+k2.style.display='inline-block';
+k2.style.animation='goldShine 1.4s ease-in-out infinite';
+</script><style>
+.add{background:#111111!important;color:#f0d27a!important;border:1px solid #333!important;box-shadow:0 4px 14px rgba(0,0,0,.6)!important}
+h2.sec{background:#111111!important;color:#f0d27a!important;display:table;margin:28px auto 12px!important;padding:10px 26px;border-radius:25px;border:1px solid #333}
+</style><script>
+let k3=document.querySelectorAll('.logo span')[2];
+k3.style.background='linear-gradient(135deg,#2e1a0e,#5c3a21)';
+k3.style.color='#f0d27a';
+k3.style.boxShadow='0 0 16px rgba(92,58,33,.9)';
+</script><style>
+.sal{background:#0a0a0a!important;color:#e8eaed!important;border-top:1px solid #c0c0c0!important;border-bottom:1px solid #c0c0c0!important;text-shadow:0 0 10px rgba(192,192,192,.7)}
+h2.sec{background:#0a0a0a!important;color:#e8eaed!important;border:1px solid #c0c0c0!important;text-shadow:0 0 10px rgba(192,192,192,.7)}
+     </style><style>
+.sal{color:#7d838d!important;text-shadow:0 1px 2px #000,0 0 8px rgba(125,131,141,.55)!important;border-color:#565b63!important}
+.sal span{background:linear-gradient(180deg,#a7adb6,#565b63 55%,#8a9099);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+h2.sec{color:#8a9099!important;border-color:#565b63!important;text-shadow:0 1px 2px #000!important;background:linear-gradient(180deg,#1c1e22,#0a0a0a)!important}
+     </style><style>
+.price{background:linear-gradient(135deg,#6b7c3f,#556b2f)!important;color:#fff!important;box-shadow:0 3px 14px rgba(85,107,47,.6)!important}
+.add{background:linear-gradient(135deg,#7d838d,#565b63)!important;color:#fff!important;border:1px solid #454a52!important;box-shadow:0 4px 14px rgba(0,0,0,.55)!important}
+     </style><style>
+.price{background:linear-gradient(135deg,#b45a5a,#7e3434)!important;color:#fff!important;box-shadow:0 3px 14px rgba(126,52,52,.5)!important}
+.add{background:#111111!important;color:#f2f2f2!important;border:1px solid #2c2c2c!important;box-shadow:0 4px 14px rgba(0,0,0,.6)!important}
+     </style><style>
+.price{background:linear-gradient(135deg,#8a0f1d,#4a0404)!important;color:#fff!important;box-shadow:0 3px 14px rgba(138,15,29,.55)!important}
+     </style><script>
+let e=[...document.querySelectorAll('h1,h2,div,span,a')].filter(x=>x.children.length==0&&x.textContent.includes('دراقون'))[0];
+if(e)e.innerHTML='<img src="https://i.postimg.cc/9QjsMW3z/IMG-20261224-WA0146.webp" style="height:75px;display:block;margin:auto">';
+     </script>ع
+     <script>
+document.querySelector('.logo').innerHTML='<img src="https://i.postimg.cc/9QjsMW3z/IMG-20261224-WA0146.webp" style="height:65px;display:block">';
+     </script><script>
+document.querySelectorAll('button,div,span,a').forEach(x=>{if(['☰','≡'].includes(x.textContent.trim()))x.style.display='none'});
+let im=document.querySelector('.logo img');if(im){im.style.height='55px';im.style.width='auto';im.style.margin='auto'}
+     </script><style>
+body{overflow-x:hidden!important}
+.logo{max-width:62vw!important}
+.logo img{width:100%!important;height:auto!important}
+.sal{color:#c9a45c!important;border-color:#c9a45c!important}
+.sal span{background:none!important;color:#c9a45c!important;-webkit-text-fill-color:#c9a45c!important}
+</style>
+<script>
+let c=document.querySelector('[class*=cart],[id*=cart]');
+if(c){c.style.background='#000';c.style.color='#fff';c.style.border='1px solid #c9a45c'}
+let b=document.createElement('button');b.textContent='⋮';
+b.style.cssText='position:fixed;top:12px;left:10px;z-index:9999;background:#000;color:#c9a45c;border:1px solid #c9a45c;border-radius:10px;font-size:24px;padding:2px 12px';
+let m=document.createElement('div');
+m.style.cssText='display:none;position:fixed;top:58px;left:10px;z-index:9999;background:#0a0a0a;border:1px solid #c9a45c;border-radius:14px;padding:14px;text-align:right';
+m.innerHTML='<a href="#" onclick="window.scrollTo(0,0);return false" style="display:block;color:#c9a45c;padding:8px">🏠 الرئيسية</a><a href="#" onclick="document.querySelector(\'h2.sec\').scrollIntoView();return false" style="display:block;color:#c9a45c;padding:8px">🔥 العروض الحصرية</a><a href="#" onclick="window.scrollTo(0,document.body.scrollHeight);return false" style="display:block;color:#c9a45c;padding:8px">📞 تواصل معنا</a>';
+b.onclick=()=>m.style.display=m.style.display=='none'?'block':'none';
+document.body.append(b,m);
+</script><style>
+.sal{background:#16140f!important;color:#c9a45c!important;border-color:#8a6d2f!important}
+.sal span{color:#c9a45c!important;-webkit-text-fill-color:#c9a45c!important}
+</style>
+<script>
+let s=[...document.querySelectorAll('*')].find(x=>x.children.length==0&&x.textContent.includes('🛒'));
+if(s){let p=s;for(let i=0;i<4&&p;i++){p.style.setProperty('background','#0a0a0a','important');p.style.setProperty('color','#c9a45c','important');p.style.setProperty('border','1px solid #c9a45c','important');p=p.parentElement}}
+</script><style>
+.sal{background:#000!important;color:#c9a45c!important;border-top:1px solid #c9a45c!important;border-bottom:1px solid #c9a45c!important}
+.sal span{color:#c9a45c!important;-webkit-text-fill-color:#c9a45c!important}
+</style>
+<script>
+let s=[...document.querySelectorAll('*')].filter(x=>x.textContent.includes('السلة')).sort((a,b)=>a.textContent.length-b.textContent.length)[0];
+if(s){let p=s;while(p&&p.getBoundingClientRect().width<280){p.style.setProperty('background','#000','important');p.style.setProperty('color','#c9a45c','important');p.style.setProperty('border','1px solid #c9a45c','important');p=p.parentElement}}
+</script><style>
+header button,header a,.cart,.cart-btn,#cartBtn,[class*=cart],[id*=cart]{background:#000!important;background-image:none!important;color:#c9a45c!important;border:1px solid #c9a45c!important}
+</style><script>
+document.querySelectorAll('*').forEach(x=>{
+let bg=getComputedStyle(x).backgroundColor.match(/\d+/g);
+if(bg&&+bg[2]>+bg[0]+25&&+bg[2]>60){x.style.setProperty('background','#0a0a0a','important');x.style.setProperty('border-color','#c9a45c','important')}
+});
+</script><script>
+document.querySelectorAll('.card').forEach(c=>{
+let p=c.querySelector('.price');if(!p)return;
+let n=parseInt(p.textContent.replace(/[^\d]/g,''))||0;
+if(n>=10000){c.style.setProperty('border','2px solid #c9a45c','important');c.style.setProperty('box-shadow','0 0 18px rgba(201,164,92,.45)','important');p.style.setProperty('background','linear-gradient(135deg,#e3c878,#a9822f)','important');p.style.setProperty('color','#000','important')}
+else{c.style.setProperty('border','1px solid #565b63','important');p.style.setProperty('background','linear-gradient(135deg,#7d838d,#454a52)','important');p.style.setProperty('color','#fff','important')}
+});
+     </script><script>
+document.querySelectorAll('.card').forEach(c=>{
+let t=c.textContent.toUpperCase(),p=c.querySelector('.price');
+let col=t.includes('VIP')?'#c9a45c':(t.includes('فالكون')||t.includes('FALCON'))?'#c0c6ce':'#2563eb';
+c.style.setProperty('border','2px solid '+col,'important');
+c.style.setProperty('box-shadow','0 0 16px '+col+'66','important');
+if(p){p.style.setProperty('background',col,'important');p.style.setProperty('color',col=='#2563eb'?'#fff':'#000','important')}
+});
+     </script><style>
+header,.header,nav,.nav,.topbar,.top-bar{background:#000!important;background-image:none!important;border-bottom:1px solid #c9a45c!important}
+     </style><script>
+document.querySelectorAll('body *:not(.card):not(.card *)').forEach(x=>{
+let s=getComputedStyle(x);
+let bl=c=>{let m=c.match(/\d+/g);return m&&+m[2]>+m[0]+25&&+m[2]>35};
+if(bl(s.backgroundColor))x.style.setProperty('background','#000','important');
+if(bl(s.borderTopColor))x.style.setProperty('border-color','#c9a45c','important');
+if(bl(s.color))x.style.setProperty('color','#c9a45c','important');
+});
+     </script><script>
+document.querySelectorAll('.card').forEach(c=>{
+if(!c.textContent.includes('فالكون')&&!c.textContent.toUpperCase().includes('FALCON'))return;
+c.style.setProperty('border','2px solid #e5e7eb','important');
+c.style.setProperty('box-shadow','0 0 22px rgba(229,231,235,.75),inset 0 0 18px rgba(192,198,206,.25)','important');
+let p=c.querySelector('.price');
+if(p){p.style.setProperty('background','linear-gradient(135deg,#ffffff,#9aa3ad 35%,#f3f4f6 55%,#6b7280)','important');p.style.setProperty('color','#000','important')}
+let h=c.querySelector('h3,h2');
+if(h){h.style.background='linear-gradient(180deg,#fff,#9aa3ad)';h.style.webkitBackgroundClip='text';h.style.color='transparent'}
+});
+  </script><script>
+document.querySelectorAll('.card').forEach(c=>{
+if(!c.textContent.toUpperCase().includes('VIP'))return;
+c.style.setProperty('border','2px solid #e3c878','important');
+c.style.setProperty('box-shadow','0 0 24px rgba(227,200,120,.8),inset 0 0 18px rgba(201,164,92,.3)','important');
+let p=c.querySelector('.price');
+if(p){p.style.setProperty('background','linear-gradient(135deg,#fff3c4,#c9a45c 35%,#ffe9a8 55%,#8a6d2f)','important');p.style.setProperty('color','#000','important')}
+let h=c.querySelector('h3,h2');
+if(h){h.style.background='linear-gradient(180deg,#ffe9a8,#a9822f)';h.style.webkitBackgroundClip='text';h.style.color='transparent'}
+});
+  </script><style>
+.dragon-title{position:relative;display:inline-block;padding:14px 58px;border:2px solid #c9a45c;border-radius:18px;background:#000;box-shadow:0 0 22px rgba(227,200,120,.65)}
+.dragon-title .shine{background:linear-gradient(90deg,#8a6d2f,#ffe9a8,#fff,#c9a45c,#8a6d2f);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shineMove 2s linear infinite}
+.dragon-title .dragon{position:absolute;top:50%;font-size:42px;transform:translateY(-50%);filter:drop-shadow(0 0 8px #c9a45c);animation:dragonFloat 1.8s ease-in-out infinite alternate}
+.dragon-title .d1{right:6px}
+.dragon-title .d2{left:6px;transform:translateY(-50%) scaleX(-1)}
+@keyframes shineMove{to{background-position:200% center}}
+@keyframes dragonFloat{from{margin-top:-3px}to{margin-top:3px}}
+</style>
+<script>
+document.querySelectorAll('h1,h2,h3,div,p').forEach(x=>{
+if(x.children.length==0&&x.textContent.includes('عروض حصرية وجديدة')){
+x.innerHTML='<span class="dragon d1">🐉</span><span class="shine">عروض حصرية وجديدة</span><span class="dragon d2">🐉</span>';
+x.classList.add('dragon-title');
+}});
+</script><style>
+@keyframes shineMove{to{background-position:200% center}}
+@keyframes dragonFloat{from{margin-top:-4px}to{margin-top:4px}}
+</style>
+<script>
+let norm=t=>t.replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ');
+let els=[...document.querySelectorAll('h1,h2,h3,div,p,span')].filter(x=>{
+let t=norm(x.textContent);
+return t.includes('عروض')&&t.includes('حصري')&&t.length<60;
+}).sort((a,b)=>a.textContent.length-b.textContent.length);
+if(els[0]){
+let x=els[0];
+x.innerHTML='<span style="font-size:42px;filter:drop-shadow(0 0 8px #c9a45c);display:inline-block;animation:dragonFloat 1.8s ease-in-out infinite alternate">🐉</span> <span style="background:linear-gradient(90deg,#8a6d2f,#ffe9a8,#fff,#c9a45c,#8a6d2f);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shineMove 2s linear infinite">عروض حصرية وجديدة</span> <span style="font-size:42px;filter:drop-shadow(0 0 8px #c9a45c);display:inline-block;transform:scaleX(-1);animation:dragonFloat 1.8s ease-in-out infinite alternate">🐉</span>';
+x.style.cssText+=';display:block;text-align:center;padding:14px 10px;border:2px solid #c9a45c;border-radius:18px;background:#000;box-shadow:0 0 22px rgba(227,200,120,.65)';
+}
+  </script><style>
+@keyframes shineMove{to{background-position:200% center}}
+@keyframes dragonFloat{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.goldDragon{width:58px;height:58px;vertical-align:middle;filter:drop-shadow(0 0 10px rgba(227,200,120,.9));animation:dragonFloat 1.8s ease-in-out infinite alternate}
+</style>
+<script>
+let dragonSVG=flip=>`<svg class="goldDragon" style="transform:scaleX(${flip})" viewBox="0 0 100 100"><defs><linearGradient id="g${flip}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#c9a45c"/><stop offset="1" stop-color="#8a6d2f"/></linearGradient></defs><path fill="url(#g${flip})" d="M78 8 L68 22 L82 20 L70 32 C82 38 86 52 78 64 C70 76 54 80 42 74 C30 68 26 54 34 44 L22 50 L30 34 L16 38 L32 24 C40 14 54 10 64 16 L58 4 L72 14 Z M46 58 C52 64 64 62 68 54 C60 56 52 54 46 58 Z"/><circle cx="66" cy="28" r="3" fill="#000"/></svg>`;
+let norm=t=>t.replace(/ة/g,'ه').replace(/\s+/g,' ');
+let els=[...document.querySelectorAll('h1,h2,h3,div,p,span')].filter(x=>{
+let t=norm(x.textContent);
+return t.includes('عروض')&&t.includes('حصري')&&t.length<60;
+}).sort((a,b)=>a.textContent.length-b.textContent.length);
+if(els[0]){
+els[0].innerHTML=dragonSVG(1)+' <span style="background:linear-gradient(90deg,#8a6d2f,#ffe9a8,#fff,#c9a45c,#8a6d2f);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shineMove 2s linear infinite">عروض حصرية وجديدة</span> '+dragonSVG(-1);
+}
+  </script><style>
+@keyframes shineMove{to{background-position:200% center}}
+@keyframes dragonFloat{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.goldDragon{width:72px;height:52px;vertical-align:middle;filter:drop-shadow(0 0 10px rgba(227,200,120,.9));animation:dragonFloat 1.8s ease-in-out infinite alternate}
+</style>
+<script>
+let dragonSVG=flip=>`<svg class="goldDragon" viewBox="0 0 120 80"><g transform="translate(${flip<0?120:0},0) scale(${flip},1)"><defs><linearGradient id="gg${flip}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#c9a45c"/><stop offset="1" stop-color="#7c5f24"/></linearGradient></defs><polygon fill="url(#gg${flip})" points="18,6 42,28 30,30 48,24 78,30 112,44 92,50 104,60 80,58 72,74 58,58 38,70 44,52 24,58 34,42 14,40 32,30"/><polygon fill="#000" opacity=".35" points="44,52 58,58 72,74 60,44"/><polygon fill="#000" points="62,36 76,38 66,44"/><polygon fill="#fff3c4" points="92,50 98,58 88,54"/></g></svg>`;
+let norm=t=>t.replace(/ة/g,'ه').replace(/\s+/g,' ');
+let els=[...document.querySelectorAll('h1,h2,h3,div,p,span')].filter(x=>{
+let t=norm(x.textContent);
+return t.includes('عروض')&&t.includes('حصري')&&t.length<60;
+}).sort((a,b)=>a.textContent.length-b.textContent.length);
+if(els[0]){
+els[0].innerHTML=dragonSVG(1)+' <span style="background:linear-gradient(90deg,#8a6d2f,#ffe9a8,#fff,#c9a45c,#8a6d2f);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shineMove 2s linear infinite">عروض حصرية وجديدة</span> '+dragonSVG(-1);
+}
+</script><script>
+let newDragon=flip=>`<svg class="goldDragon" viewBox="0 0 120 80" style="width:72px;height:52px;vertical-align:middle;filter:drop-shadow(0 0 10px rgba(227,200,120,.9))"><g transform="translate(${flip<0?120:0},0) scale(${flip},1)"><polygon fill="#c9a45c" points="18,6 42,28 30,30 48,24 78,30 112,44 92,50 104,60 80,58 72,74 58,58 38,70 44,52 24,58 34,42 14,40 32,30"/><polygon fill="#000" points="62,36 76,38 66,44"/><polygon fill="#fff3c4" points="92,50 98,58 88,54"/></g></svg>`;
+let olds=[...document.querySelectorAll('.goldDragon,span')].filter(x=>x.classList.contains('goldDragon')||x.textContent.trim()=='🐉');
+olds.forEach((x,i)=>{x.outerHTML=newDragon(i%2?-1:1)});
+</script><script>
+let poses=[
+f=>`<svg class="goldDragon" viewBox="0 0 120 80"><g transform="translate(${f<0?120:0},0) scale(${f},1)"><polygon fill="#c9a45c" points="18,6 42,28 48,24 78,30 112,44 92,50 104,60 80,58 72,74 58,58 38,70 44,52 24,58 34,42 14,40 32,30"/><polygon fill="#000" points="62,36 76,38 66,44"/></g></svg>`,
+f=>`<svg class="goldDragon" viewBox="0 0 120 80"><g transform="translate(${f<0?120:0},0) scale(${f},1)"><path fill="#c9a45c" d="M95 18 L108 28 L96 34 C88 30 78 32 72 40 L86 12 L62 30 L70 8 L48 34 C36 44 24 46 8 40 L26 54 L12 58 L34 64 C52 70 74 62 86 48 L98 54 L92 40 Z"/><circle cx="98" cy="28" r="3" fill="#000"/></g></svg>`,
+f=>`<svg class="goldDragon" viewBox="0 0 100 100"><g transform="translate(${f<0?100:0},0) scale(${f},1)"><path fill="none" stroke="#c9a45c" stroke-width="9" stroke-linecap="round" d="M78 22 C92 42 84 72 58 82 C32 92 12 72 20 48 C26 30 48 24 60 36"/><polygon fill="#e3c878" points="78,8 94,24 72,28 84,38 64,32"/><polygon fill="#c9a45c" points="20,48 4,42 14,60"/></g></svg>`,
+f=>`<svg class="goldDragon" viewBox="0 0 120 80"><g transform="translate(${f<0?120:0},0) scale(${f},1)"><polygon fill="#c9a45c" points="10,10 36,30 64,32 82,42 64,48 76,58 52,56 44,70 32,54 16,62 24,44 8,38 26,28"/><path fill="#ff8c1a" d="M82 42 C96 36 104 44 116 40 C108 50 112 56 118 62 C102 62 92 56 82 50 Z"/><polygon fill="#000" points="48,36 60,38 52,44"/></g></svg>`
+];
+let bar=document.createElement('div');
+bar.style.cssText='position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9999;background:#111;border:1px solid #c9a45c;border-radius:14px;padding:10px;display:flex;gap:8px;align-items:center;color:#e3c878;font-weight:bold';
+bar.innerHTML='  <head><script>setInterval(()=>{document.querySelectorAll('div').forEach(d=>{if(d.textContent.includes('وضع التنين')&&d.textContent.length<30)d.remove()})},300)</script><script>window.alert=function(){};</script>: '+poses.map((_,i)=>`<button onclick="setPose(${i})" style="background:#c9a45c;border:0;border-radius:9px;padding:9px 14px;font-weight:bold">${i+1}</button>`).join('');
+document.body.appendChild(bar);
+window.setPose=i=>{
+let old=[...document.querySelectorAll('.goldDragon')];
+old.forEach((el,j)=>{let d=document.createElement('div');d.innerHTML=poses[i](j%2?-1:1);let n=d.firstChild;n.style.cssText='width:72px;height:58px;vertical-align:middle;filter:drop-shadow(0 0 10px rgba(227,200,120,.9))';el.replaceWith(n)});
+};
+</script><style>
+@keyframes shineMove{to{background-position:200% center}}
+@keyframes dragonFloat{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.goldDragon{width:52px;height:52px;vertical-align:middle;filter:drop-shadow(0 0 9px rgba(227,200,120,.9));animation:dragonFloat 1.8s ease-in-out infinite alternate}
+</style>
+<script>
+let poses=[
+f=>`<svg class="goldDragon" viewBox="0 0 120 80"><g transform="translate(${f<0?120:0},0) scale(${f},1)"><polygon fill="#c9a45c" points="18,6 42,28 48,24 78,30 112,44 92,50 104,60 80,58 72,74 58,58 38,70 44,52 24,58 34,42 14,40 32,30"/><polygon fill="#000" points="62,36 76,38 66,44"/></g></svg>`,
+f=>`<svg class="goldDragon" viewBox="0 0 120 100"><g transform="translate(${f<0?120:0},0) scale(${f},1)"><polygon fill="#c9a45c" points="60,4 48,34 14,10 30,44 8,44 38,60 30,92 52,68 66,94 70,64 104,76 84,52 112,40 82,38 96,14 70,34"/><circle cx="62" cy="42" r="4" fill="#000"/></g></svg>`,
+f=>`<svg class="goldDragon" viewBox="0 0 100 100"><g transform="translate(${f<0?100:0},0) scale(${f},1)"><path fill="none" stroke="#c9a45c" stroke-width="9" stroke-linecap="round" d="M78 22 A34<style>
+@keyframes shineMove{to{background-position:200% center}}
+@keyframes dragonFloat{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.goldDragon{width:64px;height:56px;vertical-align:middle;filter:drop-shadow(0 0 9px rgba(227,200,120,.9));animation:dragonFloat 1.8s ease-in-out infinite alternate}
+</style>
+<script>
+let pose1=f=>`<svg class="goldDragon" viewBox="0 0 120 80"><g transform="translate(${f<0?120:0},0) scale(${f},1)"><polygon fill="#c9a45c" points="18,6 42,28 48,24 78,30 112,44 92,50 104,60 80,58 72,74 58,58 38,70 44,52 24,58 34,42 14,40 32,30"/><polygon fill="#000" points="62,36 76,38 66,44"/></g></svg>`;
+let pose2=f=>`<svg class="goldDragon" viewBox="0 0 120 100"><g transform="translate(${f<0?120:0},0) scale(${f},1)"><polygon fill="#c9a45c" points="60,4 48,34 14,10 30,44 8,44 38,60 30,92 52,68 66,94 70,64 104,76 84,52 112,40 82,38 96,14 70,34"/><circle cx="62" cy="42" r="4" fill="#000"/></g></svg>`;
+let old=document.querySelector('.goldDragon');
+let norm=t=>t.replace(/ة/g,'ه').replace(/\s+/g,' ');
+let els=[...document.querySelectorAll('h1,h2,h3,div,p')].filter(x=>{
+let t=norm(x.textContent);
+return t.includes('عروض')&&t.includes('حصري')&&t.length<80;
+}).sort((a,b)=>b.textContent.length-a.textContent.length);
+let box=old?old.parentElement:els[0];
+if(box){
+box.innerHTML=pose1(1)+' <span style="background:linear-gradient(90deg,#8a6d2f,#ffe9a8,#fff,#c9a45c,#8a6d2f);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shineMove 2s linear infinite">عروض حصرية وجديدة</span> '+pose2(-1);
+box.style.textAlign='center';
+}
+</script><script>
+setTimeout(()=>{
+document.querySelectorAll('button').forEach(b=>{
+if(['1','2','3','4'].includes(b.textContent.trim()))b.parentElement.remove();
+});
+document.querySelectorAll('div').forEach(d=>{
+if(d.textContent.includes('اختر وضعية التنين'))d.remove();
+});
+},100);</script></script>
+<script>
+let b=document.createElement('div');
+b.innerHTML='<div style="font-size:26px;font-weight:900;color:#ffe9a8">👑 تجربة ملوك الترفيه 👑</div><div id="luxText" style="color:#fff;font-size:18px;font-weight:700;margin:12px 0">🏟️ الملعب عندك في بيتك، كل مباراة كأنك في المدرجات</div><div style="color:#ffe9a8;font-weight:700">✨ جودة 4K &nbsp; ⚡ تفعيل فوري &nbsp; 🚫 بدون تقطيع &nbsp; 🛎️ دعم 24 ساعة</div><button onclick="document.querySelector(\'.card\').scrollIntoView({behavior:\'smooth\'})" style="margin-top:16px;background:linear-gradient(135deg,#fff3c4,#c9a45c,#8a6d2f);color:#000;border:0;padding:13px 34px;border-radius:30px;font-size:18px;font-weight:900">🔥 اشترك الآن</button>';
+b.style.cssText='margin:14px;padding:22px 14px;text-align:center;background:#0d0a04;border:2px solid #c9a45c;border-radius:22px;box-shadow:0 0 26px rgba(227,200,120,.55)';
+let h=document.querySelector('header,nav');
+if(h)h.after(b);else document.body.prepend(b);
+let p=['🏟️ الملعب عندك في بيتك، كل مباراة كأنك في المدرجات','🎬 مسرح المسلسلات يفتح لك، حلقة ورا حلقة بدون انتظار','🍿 أفلام ومسلسلات ومباريات، كلها في اشتراك واحد','👑 جودة تليق فيك، وثبات يخليك ما تفوت لحظة'];
+let i=0;setInterval(function(){i=(i+1)%p.length;document.getElementById('luxText').textContent=p[i]},3000);
+</script><script>
+(function(){
+document.querySelectorAll('a').forEach(function(a){
+var href=a.href||'';
+if(href.includes('wa.me')||href.includes('whatsapp')||a.textContent.includes('واتس')){
+var num=href.replace(/[^\d]/g,'');
+if(num.startsWith('00'))num=num.slice(2);
+if(num.length>=9){
+a.href='https://wa.me/'+num+'?text='+encodeURIComponent('مرحباً، أريد الاشتراك');
+a.target='_blank';
+}
+}
+});
+})();
+</script><script>
+(function(){
+document.querySelectorAll('[onclick],a,button').forEach(function(el){
+var code=(el.getAttribute('onclick')||'')+' '+(el.href||'');
+if(code.includes('whatsapp')||code.includes('wa.me')){
+var m=code.match(/phone=(\d+)|wa\.me\/(\d+)/);
+var num=m?(m[1]||m[2]):code.replace(/[^\d]/g,'');
+if(num.startsWith('00'))num=num.slice(2);
+if(num.length>=9){
+el.removeAttribute('onclick');
+el.onclick=function(e){e.preventDefault();window.open('https://wa.me/'+num+'?text='+encodeURIComponent('مرحباً، أريد الاشتراك'),'_blank')};
+if(el.tagName=='A')el.href='https://wa.me/'+num;
+}
+}
+});
+})();
+</script><script>
+(function(){
+document.querySelectorAll('body *').forEach(function(x){
+var s=getComputedStyle(x),m=s.backgroundColor.match(/\d+/g);
+if(m&&+m[2]>+m[0]+25&&+m[2]>35&&!x.closest('.card'))x.style.setProperty('background','#000','important');
+});
+var dragons=document.querySelectorAll('.goldDragon');
+if(dragons.length){
+var box=dragons[0].parentElement;
+box.style.cssText+=';display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap';
+dragons.forEach(function(d){d.style.width='46px';d.style.height='40px';d.style.flexShrink='0'});
+var b=document.createElement('div');
+b.innerHTML='<div style="font-size:25px;font-weight:900;color:#ffe9a8">👑 تجربة ملوك الترفيه 👑</div><div id="luxText3" style="color:#fff;font-size:17px;font-weight:700;margin:11px 0">🏟️ الملعب عندك في بيتك، كل مباراة كأنك في المدرجات</div><div style="color:#ffe9a8;font-weight:700;font-size:14px">✨ جودة 4K &nbsp; ⚡ تفعيل فوري &nbsp; 🚫 بدون تقطيع &nbsp; 🛎️ دعم 24 ساعة</div><button onclick="document.querySelector(\'.card\').scrollIntoView({behavior:\'smooth\'})" style="margin-top:15px;background:linear-gradient(135deg,#fff3c4,#c9a45c,#8a6d2f);color:#000;border:0;padding:12px 32px;border-radius:30px;font-size:17px;font-weight:900">🔥 اشترك الآن</button>';
+b.style.cssText='margin:14px;padding:20px 12px;text-align:center;background:#0d0a04;border:2px solid #c9a45c;border-radius:22px;box-shadow:0 0 26px rgba(227,200,120,.55)';
+box.parentElement.insertBefore(b,box);
+var phrases=['🏟️ الملعب عندك في بيتك، كل مباراة كأنك في المدرجات','🎬 مسرح المسلسلات يفتح لك، حلقة ورا حلقة بدون انتظار','🍿 أفلام ومسلسلات ومباريات، كلها في اشتراك واحد','👑 جودة تليق فيك، وثبات يخليك ما تفوت لحظة'];
+var idx=0;
+setInterval(function(){idx=(idx+1)%phrases.length;var t=document.getElementById('luxText3');if(t)t.textContent=phrases[idx]},3000);
+}
+})();
+</script><script>
+(function(){
+document.body.style.setProperty('background','#000','important');
+document.documentElement.style.setProperty('background','#000','important');
+document.querySelectorAll('a,button,div').forEach(function(x){
+if(x.textContent.includes('تواصل واتساب')&&x.children.length<4){
+x.style.transform='scale(.72)';
+x.style.transformOrigin='bottom left';
+}
+});
+})();
+</script><script>
+(function(){
+var t=document.getElementById('luxText3');
+if(!t)return;
+var b=t.parentElement;
+b.innerHTML='<div style="color:#c9a45c;letter-spacing:4px;font-size:12px;font-weight:700">◆ ◆ ◆</div><div style="font-size:27px;font-weight:900;color:#ffe9a8;margin-top:8px">تجربة ملوك الترفيه</div><div style="width:70px;height:2px;background:linear-gradient(90deg,transparent,#c9a45c,transparent);margin:12px auto"></div><div id="luxText4" style="color:#fff;font-size:17px;font-weight:600;min-height:26px">الملعب عندك في بيتك، كل مباراة كأنك في المدرجات</div><div style="margin-top:16px;color:#d8c690;font-size:13px;font-weight:700;letter-spacing:1px">4K ULTRA &nbsp;·&nbsp; تفعيل فوري &nbsp;·&nbsp; بدون تقطيع &nbsp;·&nbsp; دعم 24 ساعة</div><button onclick="document.querySelector(\'.card\').scrollIntoView({behavior:\'smooth\'})" style="margin-top:18px;background:linear-gradient(135deg,#fff3c4,#c9a45c,#8a6d2f);color:#000;border:0;padding:12px 36px;border-radius:4px;font-size:16px;font-weight:900;letter-spacing:1px">اشترك الآن ←</button>';
+var phrases=['الملعب عندك في بيتك، كل مباراة كأنك في المدرجات','مسرح المسلسلات يفتح لك، حلقة ورا حلقة بدون انتظار','أفلام ومسلسلات ومباريات، كلها في اشتراك واحد','جودة تليق فيك، وثبات يخليك ما تفوت لحظة'];
+var idx=0;
+setInterval(function(){idx=(idx+1)%phrases.length;var x=document.getElementById('luxText4');if(x)x.textContent=phrases[idx]},3000);
+})();
+</script><script>
+(function(){
+document.querySelectorAll('a,button,div').forEach(function(x){
+if(x.textContent.includes('تواصل واتساب')&&getComputedStyle(x).position=='fixed'){
+x.style.setProperty('width','58px','important');
+x.style.setProperty('height','58px','important');
+x.style.setProperty('border-radius','50%','important');
+x.style.setProperty('overflow','hidden','important');
+x.style.setProperty('font-size','0','important');
+x.style.setProperty('display','flex','important');
+x.style.setProperty('align-items','center','important');
+x.style.setProperty('justify-content','center','important');
+x.style.setProperty('bottom','18px','important');
+x.style.setProperty('left','14px','important');
+}
+});
+})();
+</script><style>
+@keyframes silverShine{to{background-position:200% center}}
+.silverText{background:linear-gradient(90deg,#6b7280,#e5e7eb,#ffffff,#9aa3ad,#6b7280);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:silverShine 2.5s linear infinite}
+</style>
+<script>
+(function(){
+var t=document.getElementById('luxText4');
+if(t)t.classList.add('silverText');
+document.querySelectorAll('div,p,span').forEach(function(x){
+if(x.children.length==0&&x.textContent.includes('شاهد كل حصري'))x.classList.add('silverText');
+});
+})();
+</script><style>
+@keyframes silverShine{to{background-position:200% center}}
+.silverText{background:linear-gradient(90deg,#6b7280,#e5e7eb,#ffffff,#9aa3ad,#6b7280);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:silverShine 2.5s linear infinite}
+</style>
+<script>
+(function(){
+var t=document.getElementById('luxText4');
+if(t)t.classList.add('silverText');
+document.querySelectorAll('div,p,span').forEach(function(x){
+if(x.children.length==0&&(x.textContent.includes('شاهد ما تحب')||x.textContent.includes('شاهد كل حصري')))x.classList.add('silverText');
+});
+var btn=null;
+document.querySelectorAll('a,button,div').forEach(function(x){
+if(x.textContent.trim().includes('تواصل واتساب')&&x.getBoundingClientRect().width>120&&x.getBoundingClientRect().width<350)btn=x;
+});
+if(btn){
+var el=btn;
+while(el&&getComputedStyle(el).position!='fixed'&&el!=document.body)el=el.parentElement;
+if(el==document.body)el=btn;
+el.style.setProperty('width','58px','important');
+el.style.setProperty('height','58px','important');
+el.style.setProperty('min-width','58px','important');
+el.style.setProperty('border-radius','50%','important');
+el.style.setProperty('overflow','hidden','important');
+el.style.setProperty('padding','0','important');
+el.style.setProperty('bottom','18px','important');
+el.style.setProperty('left','14px','important');
+el.style.setProperty('right','auto','important');
+btn.style.setProperty('font-size','0','important');
+btn.style.setProperty('width','58px','important');
+btn.style.setProperty('height','58px','important');
+btn.style.setProperty('display','flex','important');
+btn.style.setProperty('align-items','center','important');
+btn.style.setProperty('justify-content','center','important');
+btn.querySelectorAll('svg,img,i').forEach(function(i){i.style.width='30px';i.style.height='30px'});
+}
+})();
+                     </script><script>
+setInterval(function(){
+document.querySelectorAll('a,button,div,span').forEach(function(x){
+if(x.textContent.includes('تواصل واتساب')&&x.children.length<=2){
+var r=x.getBoundingClientRect();
+if(r.width>90&&r.height>40&&r.height<120){
+x.style.setProperty('width','58px','important');
+x.style.setProperty('height','58px','important');
+x.style.setProperty('min-width','58px','important');
+x.style.setProperty('max-width','58px','important');
+x.style.setProperty('border-radius','50%','important');
+x.style.setProperty('overflow','hidden','important');
+x.style.setProperty('padding','0','important');
+x.style.setProperty('font-size','0','important');
+x.style.setProperty('display','flex','important');
+x.style.setProperty('align-items','center','important');
+x.style.setProperty('justify-content','center','important');
+x.querySelectorAll('svg,img').forEach(function(i){i.style.setProperty('width','30px','important');i.style.setProperty('height','30px','important')});
+}
+}
+});
+},500);
+</script><style>
+.wa{width:58px!important;height:58px!important;min-width:58px!important;max-width:58px!important;border-radius:50%!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+.wa::after{content:""!important;display:none!important}
+.wa svg,.wa img{width:30px!important;height:30px!important}
+</style><style>
+.wa{z-index:9999!important;pointer-events:auto!important;cursor:pointer!important}
+#cartBtn{position:fixed;bottom:18px;right:14px;z-index:9999;background:linear-gradient(135deg,#fff3c4,#c9a45c,#8a6d2f);color:#000;border:0;width:58px;height:58px;border-radius:50%;font-size:24px;font-weight:900;box-shadow:0 0 18px rgba(201,164,92,.7)}
+#cartCount{position:absolute;top:-4px;right:-4px;background:#c00;color:#fff;font-size:13px;width:22px;height:22px;border-radius:50%;line-height:22px}
+#cartBox{position:fixed;inset:auto 12px 86px 12px;z-index:10000;background:#0d0a04;border:2px solid #c9a45c;border-radius:20px;padding:18px;color:#fff;display:none;max-height:60vh;overflow:auto}
+.addCart{width:100%;margin-top:10px;background:transparent;color:#ffe9a8;border:1.5px solid #c9a45c;padding:11px;border-radius:12px;font-size:15px;font-weight:800}
+</style>
+<button id="cartBtn">🛒<span id="cartCount">0</span></button>
+<div id="cartBox"></div>
+<script>
+(function(){
+var cart=[];
+var wa=document.querySelector('.wa');
+var num='';
+if(wa){var m=(wa.getAttribute('href')||'').match(/\d{9,}/);if(m)num=m[0];wa.style.pointerEvents='auto'}
+document.querySelectorAll('.card').forEach(function(c){
+var title=(c.querySelector('h1,h2,h3')||{}).textContent||'باقة';
+var pm=c.textContent.match(/(\d+)\s*(ر\.س|ريال|SAR)/);
+var price=pm?+pm[1]:0;
+var b=document.createElement('button');
+b.className='addCart';b.textContent='أضف للسلة +';
+b.onclick=function(){cart.push({title:title.trim(),price:price});document.getElementById('cartCount').textContent=cart.length;b.textContent='تمت الإضافة ✓';setTimeout(function(){b.textContent='أضف للسلة +'},1200)};
+c.appendChild(b);
+});
+var box=document.getElementById('cartBox');
+document.getElementById('cartBtn').onclick=function(){
+if(box.style.display=='block'){box.style.display='none';return}
+if(!cart.length){box.innerHTML='<div style="text-align:center;font-weight:800">السلة فاضية، أضف باقة أول</div>'}
+else{
+var total=0,html='<div style="font-size:19px;font-weight:900;color:#ffe9a8;margin-bottom:12px">سلة الطلب</div>';
+cart.forEach(function(i,idx){total+=i.price;html+='<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #333"><span>'+i.title+'</span><span>'+i.price+' ر.س <a href="#" onclick="return false" data-del="'+idx+'" style="color:#f66;text-decoration:none">✕</a></span></div>'});
+html+='<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:14px 0"><span>المجموع</span><span style="color:#ffe9a8">'+total+' ر.س</span></div><button id="checkout" style="width:100%;background:#25d366;color:#fff;border:0;padding:14px;border-radius:12px;font-size:17px;font-weight:900">إتمام الطلب في واتساب</button>';
+box.innerHTML=html;
+box.querySelectorAll('[data-del]').forEach(function(a){a.onclick=function(){cart.splice(+a.dataset.del,1);document.getElementById('cartCount').textContent=cart.length;document.getElementById('cartBtn').click();document.getElementById('cartBtn').click()}});
+document.getElementById('checkout').onclick=function(){
+var msg='مرحباً، أبغى أطلب:%0A'+cart.map(function(i){return '- '+i.title+' : '+i.price+' ر.س'}).join('%0A')+'%0Aالمجموع: '+total+' ر.س';
+window.open('https://wa.me/'+num+'?text='+msg,'_blank');
+};
+}
+box.style.display='block';
+};
+})();
+</script><style>
+.addCart,#cartBtn,#cartBox{display:none!important}
+</style><div id="myCart" style="display:none;position:fixed;inset:auto 12px 86px 12px;z-index:10000;background:#0d0a04;border:2px solid #c9a45c;border-radius:20px;padding:18px;color:#fff;max-height:60vh;overflow:auto"></div>
+<script>
+(function(){
+var items=[];
+var cartBtn=document.querySelector('.cart');
+var count=cartBtn?cartBtn.querySelector('span'):null;
+var box=document.getElementById('myCart');
+document.addEventListener('click',function(e){
+var b=e.target.closest('.add');
+if(b){
+var card=b.closest('.card');
+var title=card?(card.querySelector('h1,h2,h3')||{}).textContent:'باقة';
+var pm=card?card.textContent.match(/(\d+)\s*(ر\.س|ريال)/):null;
+items.push({title:(title||'باقة').trim(),price:pm?+pm[1]:0});
+if(count)count.textContent=items.length;
+var old=b.textContent;b.textContent='تمت الإضافة ✓';
+setTimeout(function(){b.textContent=old},1200);
+}
+});
+if(cartBtn)cartBtn.onclick=function(){
+if(box.style.display=='block'){box.style.display='none';return}
+if(!items.length){box.innerHTML='<div style="text-align:center;font-weight:800">السلة فاضية، أضف باقة أول</div>'}
+else{
+var total=0,html='<div style="font-size:19px;font-weight:900;color:#ffe9a8;margin-bottom:10px">سلة الطلب</div>';
+items.forEach(function(i){total+=i.price;html+='<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #333"><span>'+i.title+'</span><b>'+i.price+' ر.س</b></div>'});
+html+='<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:14px 0"><span>المجموع</span><span style="color:#ffe9a8">'+total+' ر.س</span></div><button id="payWa" style="width:100%;background:#25d366;color:#fff;border:0;padding:14px;border-radius:12px;font-size:17px;font-weight:900">إتمام الطلب في واتساب</button>';
+box.innerHTML=html;
+document.getElementById('payWa').onclick=function(){
+var wa=document.querySelector('.wa');
+var num='';
+if(wa){var m=(wa.getAttribute('href')||'').match(/\d{9,}/);if(m)num=m[0]}
+var msg=encodeURIComponent('مرحباً، أبغى أطلب:\n'+items.map(function(i){return '- '+i.title+' : '+i.price+' ر.س'}).join('\n')+'\nالمجموع: '+total+' ر.س');
+window.open('https://wa.me/'+num+'?text='+msg,'_blank');
+};
+}
+box.style.display='block';
+};
+})();
+  </script><script>
+(function(){
+var oldvoid=window.void;
+window.void=function(msg){
+if(String(msg).includes('تمت الإضافة'))return;
+oldvoid(msg);
+};
+})();
+  </script><script>
+(function(){
+var items2=[];
+document.addEventListener('click',function(e){
+var b=e.target.closest('.add');
+if(b){
+var card=b.closest('.card');
+var lines=card?card.innerText.split('\n').map(function(s){return s.trim()}).filter(Boolean):[];
+var title=lines.find(function(s){return /VIP|فالكون|دراقون|اشتراك|باقة/.test(s)&&s.length<60})||lines[0]||'باقة';
+var pm=card?card.innerText.match(/(\d+)\s*(ر\.س|ريال)/):null;
+items2.push({title:title,price:pm?+pm[1]:0});
+}
+var cartBtn=e.target.closest('.cart');
+if(cartBtn&&items2.length){
+e.stopPropagation();e.preventDefault();
+var box=document.getElementById('myCart');
+var total=0,html='<div style="font-size:19px;font-weight:900;color:#ffe9a8;margin-bottom:10px">سلة الطلب</div>';
+items2.forEach(function(i){total+=i.price;html+='<div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #333"><span>'+i.title+'</span><b style="white-space:nowrap">'+i.price+' ر.س</b></div>'});
+html+='<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:14px 0"><span>المجموع</span><span style="color:#ffe9a8">'+total+' ر.س</span></div><button id="payWa2" style="width:100%;background:#25d366;color:#fff;border:0;padding:14px;border-radius:12px;font-size:17px;font-weight:900">إتمام الطلب في واتساب</button>';
+box.innerHTML=html;box.style.display='block';
+document.getElementById('payWa2').onclick=function(){
+var wa=document.querySelector('.wa');var num='';
+if(wa){var m=(wa.getAttribute('href')||'').match(/\d{9,}/);if(m)num=m[0]}
+var msg=encodeURIComponent('مرحباً، أبغى أطلب:\n'+items2.map(function(i){return '- '+i.title+' : '+i.price+' ر.س'}).join('\n')+'\nالمجموع: '+total+' ر.س');
+window.open('https://wa.me/'+num+'?text='+msg,'_blank');
+};
+}
+},true);
+})();
+                        </script><script>
+(function(){
+var items3=[];
+window.addEventListener('click',function(e){
+var b=e.target.closest('.add');
+var cartBtn=e.target.closest('.cart');
+if(b){
+e.stopPropagation();
+var card=b.closest('.card');
+var lines=card?card.innerText.split('\n').map(function(s){return s.trim()}).filter(Boolean):[];
+var title=lines.find(function(s){return /VIP|فالكون|دراقون|اشتراك|باقة/.test(s)&&s.length<60})||lines[0]||'باقة';
+var prices=card?[...card.innerText.matchAll(/(\d+)\s*(?:ر\.س|ريال)/g)].map(function(m){return +m[1]}):[];
+var price=prices.length?Math.min.apply(null,prices):0;
+items3.push({title:title,price:price});
+var count=document.querySelector('.cart span');
+if(count)count.textContent=items3.length;
+var old=b.textContent;b.textContent='تمت الإضافة ✓';
+setTimeout(function(){b.textContent=old},1200);
+}
+if(cartBtn){
+e.stopPropagation();e.preventDefault();
+var box=document.getElementById('myCart');
+if(box.style.display=='block'){box.style.display='none';return}
+if(!items3.length){box.innerHTML='<div style="text-align:center;font-weight:800">السلة فاضية، أضف باقة أول</div>';box.style.display='block';return}
+var total=0,html='<div style="font-size:19px;font-weight:900;color:#ffe9a8;margin-bottom:10px">سلة الطلب</div>';
+items3.forEach(function(i){total+=i.price;html+='<div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #333"><span>'+i.title+'</span><b style="white-space:nowrap">'+i.price+' ر.س</b></div>'});
+html+='<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:14px 0"><span>المجموع</span><span style="color:#ffe9a8">'+total+' ر.س</span></div><button id="payWa3" style="width:100%;background:#25d366;color:#fff;border:0;padding:14px;border-radius:12px;font-size:17px;font-weight:900">إتمام الطلب في واتساب</button>';
+box.innerHTML=html;box.style.display='block';
+document.getElementById('payWa3').onclick=function(){
+var wa=document.querySelector('.wa');var num='';
+if(wa){var m=(wa.getAttribute('href')||'').match(/\d{9,}/);if(m)num=m[0]}
+var msg=encodeURIComponent('مرحباً، أبغى أطلب:\n'+items3.map(function(i){return '- '+i.title+' : '+i.price+' ر.س'}).join('\n')+'\nالمجموع: '+total+' ر.س');
+window.open('https://wa.me/'+num+'?text='+msg,'_blank');
+};
+}
+},true);
+})();
+                        </script><style>
+@keyframes cartShine{to{background-position:200% center}}
+.cart{background:linear-gradient(90deg,#8a6d2f,#c9a45c,#fff3c4,#c9a45c,#8a6d2f)!important;background-size:200% auto!important;animation:cartShine 2s linear infinite!important;color:#000!important;font-weight:900!important;border:1.5px solid #ffe9a8!important;box-shadow:0 0 16px rgba(227,200,120,.8)!important}
+.cart span{background:#000!important;color:#ffe9a8!important;font-weight:900!important}
+                        </style><style>
+@keyframes cartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.cart{animation:cartShine 2s linear infinite,cartPulse 1.2s ease-in-out infinite!important}
+</style>
+<script>
+(function(){
+var ctx=null;
+function clickSound(freq){
+try{
+ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+var o=ctx.createOscillator(),g=ctx.createGain();
+o.type='sine';o.frequency.value=freq;
+g.gain.setValueAtTime(.18,ctx.currentTime);
+g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.12);
+o.connect(g);g.connect(ctx.destination);
+o.start();o.stop(ctx.currentTime+.12);
+}catch(e){}
+}
+document.addEventListener('click',function(e){
+if(e.target.closest('.add'))clickSound(880);
+else if(e.target.closest('.cart'))clickSound(660);
+else if(e.target.closest('.card button'))clickSound(740);
+},true);
+})();
+  </script><script>
+(function(){
+var items4=[],ctx=null;
+function snd(f){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state=='suspended')ctx.resume();var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.2,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.13);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.13)}catch(e){}}
+function count(){var c=document.querySelector('.cart span');if(c)c.textContent=items4.reduce(function(s,i){return s+i.qty},0)}
+function render(){
+var box=document.getElementById('myCart');
+if(!items4.length){box.innerHTML='<div style="text-align:center;font-weight:800">السلة فاضية، أضف باقة أول</div>';box.style.display='block';return}
+var total=0,html='<div style="font-size:19px;font-weight:900;color:#ffe9a8;margin-bottom:10px">سلة الطلب</div>';
+items4.forEach(function(i,idx){total+=i.price*i.qty;html+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #333"><span style="flex:1">'+i.title+'<br><b style="color:#ffe9a8">'+(i.price*i.qty)+' ر.س</b></span><button data-minus="'+idx+'" style="width:34px;height:34px;border-radius:50%;border:1.5px solid #c9a45c;background:transparent;color:#ffe9a8;font-size:19px;font-weight:900">−</button><b style="min-width:20px;text-align:center">'+i.qty+'</b><button data-plus="'+idx+'" style="width:34px;height:34px;border-radius:50%;border:0;background:linear-gradient(135deg,#fff3c4,#c9a45c);color:#000;font-size:19px;font-weight:900">+</button></div>'});
+html+='<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:14px 0"><span>المجموع</span><span style="color:#ffe9a8">'+total+' ر.س</span></div><button id="payWa4" style="width:100%;background:#25d366;color:#fff;border:0;padding:14px;border-radius:12px;font-size:17px;font-weight:900">إتمام الطلب في واتساب</button>';
+box.innerHTML=html;box.style.display='block';
+box.querySelectorAll('[data-plus]').forEach(function(b){b.onclick=function(){snd(880);items4[+b.dataset.plus].qty++;count();render()}});
+box.querySelectorAll('[data-minus]').forEach(function(b){b.onclick=function(){snd(520);var i=items4[+b.dataset.minus];i.qty--;if(i.qty<=0)items4.splice(+b.dataset.minus,1);count();render()}});
+document.getElementById('payWa4').onclick=function(){snd(660);var wa=document.querySelector('.wa');var num='';if(wa){var m=(wa.getAttribute('href')||'').match(/\d{9,}/);if(m)num=m[0]}var msg=encodeURIComponent('مرحباً، أبغى أطلب:\n'+items4.map(function(i){return '- '+i.title+' × '+i.qty+' : '+(i.price*i.qty)+' ر.س'}).join('\n')+'\nالمجموع: '+total+' ر.س');window.open('https://wa.me/'+num+'?text='+msg,'_blank')};
+}
+window.addEventListener('click',function(e){
+var b=e.target.closest('.add');
+if(b){snd(880);var card=b.closest('.card');var lines=card?card.innerText.split('\n').map(function(s){return s.trim()}).filter(Boolean):[];var title=lines.find(function(s){return /VIP|فالكون|دراقون|اشتراك|باقة/.test(s)&&s.length<60})||lines[0]||'باقة';var prices=card?[...card.innerText.matchAll(/(\d+)\s*(?:ر\.س|ريال)/g)].map(function(m){return +m[1]}):[];var price=prices.length?Math.min.apply(null,prices):0;var found=items4.find(function(i){return i.title==title&&i.price==price});if(found)found.qty++;else items4.push({title:title,price:price,qty:1});count()}
+if(e.target.closest('.cart')){snd(660);setTimeout(render,0)}
+});
+})();
+  </script><script>
+(function(){
+var items5=[],ctx=null;
+function snd(f){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state=='suspended')ctx.resume();var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.2,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.13);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.13)}catch(e){}}
+function count(){var c=document.querySelector('.cart span');if(c)c.textContent=items5.reduce(function(s,i){return s+i.qty},0)}
+function render(){
+var box=document.getElementById('myCart');
+if(!items5.length){box.innerHTML='<div style="text-align:center;font-weight:800">السلة فاضية، أضف باقة أول</div>';box.style.display='block';return}
+var total=0,html='<div style="font-size:19px;font-weight:900;color:#ffe9a8;margin-bottom:10px">سلة الطلب</div>';
+items5.forEach(function(i,idx){total+=i.price*i.qty;html+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #333"><span style="flex:1">'+i.title+'<br><b style="color:#ffe9a8">'+(i.price*i.qty)+' ر.س</b></span><button data-minus="'+idx+'" style="width:34px;height:34px;border-radius:50%;border:1.5px solid #c9a45c;background:transparent;color:#ffe9a8;font-size:19px;font-weight:900">−</button><b style="min-width:20px;text-align:center">'+i.qty+'</b><button data-plus="'+idx+'" style="width:34px;height:34px;border-radius:50%;border:0;background:linear-gradient(135deg,#fff3c4,#c9a45c);color:#000;font-size:19px;font-weight:900">+</button></div>'});
+html+='<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:14px 0"><span>المجموع</span><span style="color:#ffe9a8">'+total+' ر.س</span></div><button id="payWa5" style="width:100%;background:#25d366;color:#fff;border:0;padding:14px;border-radius:12px;font-size:17px;font-weight:900">إتمام الطلب في واتساب</button>';
+box.innerHTML=html;box.style.display='block';
+box.querySelectorAll('[data-plus]').forEach(function(b){b.onclick=function(){snd(880);items5[+b.dataset.plus].qty++;count();render()}});
+box.querySelectorAll('[data-minus]').forEach(function(b){b.onclick=function(){snd(520);var i=items5[+b.dataset.minus];i.qty--;if(i.qty<=0)items5.splice(+b.dataset.minus,1);count();render()}});
+document.getElementById('payWa5').onclick=function(){snd(660);var wa=document.querySelector('.wa');var num='';if(wa){var m=(wa.getAttribute('href')||'').match(/\d{9,}/);if(m)num=m[0]}var msg=encodeURIComponent('مرحباً، أبغى أطلب:\n'+items5.map(function(i){return '- '+i.title+' × '+i.qty+' : '+(i.price*i.qty)+' ر.س'}).join('\n')+'\nالمجموع: '+total+' ر.س');window.open('https://wa.me/'+num+'?text='+msg,'_blank')};
+}
+window.addEventListener('click',function(e){
+var b=e.target.closest('.add');
+if(b){snd(880);var card=b.closest('.card');var lines=card?card.innerText.split('\n').map(function(s){return s.trim()}).filter(Boolean):[];var title=lines.find(function(s){return /VIP|فالكون|دراقون|اشتراك|باقة/.test(s)&&s.length<60})||lines[0]||'باقة';var prices=card?[...card.innerText.matchAll(/(\d+)\s*(?:ر\.س|ريال)/g)].map(function(m){return +m[1]}):[];var price=prices.length?Math.min.apply(null,prices):0;var found=items5.find(function(i){return i.title==title&&i.price==price});if(found)found.qty++;else items5.push({title:title,price:price,qty:1});setTimeout(count,50)}
+if(e.target.closest('.cart')){snd(660);setTimeout(render,80)}
+},true);
+})();
+  </script><script>
+(function(){
+var ctx=null;
+function snd(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=520;g.gain.setValueAtTime(.2,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.13);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.13)}catch(e){}}
+function addBack(){
+var box=document.getElementById('myCart');
+if(!box||box.style.display=='none'||box.querySelector('.backBtn'))return;
+var top=document.createElement('button');
+top.className='backBtn';
+top.innerHTML='➜ رجوع للباقات';
+top.style.cssText='width:100%;background:transparent;color:#ffe9a8;border:1.5px solid #c9a45c;padding:12px;border-radius:12px;font-size:16px;font-weight:900;margin-bottom:12px';
+top.onclick=function(){snd();box.style.display='none'};
+box.insertBefore(top,box.firstChild);
+var bottom=top.cloneNode(true);
+bottom.onclick=top.onclick;
+bottom.style.margin='10px 0 0';
+box.appendChild(bottom);
+}
+setInterval(addBack,300);
+})();
+  </script><style>
+body{font-size:15px!important}
+.card{padding:14px!important;border-radius:18px!important;border:1px solid rgba(201,164,92,.45)!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;margin-bottom:14px!important}
+.card img{max-height:105px!important;width:auto!important;max-width:62%!important;display:block!important;margin:0 auto 8px!important;object-fit:contain!important}
+.card h2,.card h3{font-size:19px!important;margin:6px 0!important}
+.card p{font-size:13.5px!important;line-height:1.7!important;opacity:.9}
+.add{padding:11px!important;font-size:15px!important;border-radius:12px!important}
+button{font-family:inherit}
+.wa{width:52px!important;height:52px!important;font-size:24px!important}
+.cart{padding:8px 14px!important;font-size:15px!important;border-radius:999px!important}
+  </style><style>
+.card img{width:100%!important;max-width:100%!important;height:135px!important;max-height:135px!important;object-fit:cover!important;border-radius:14px!important;margin:0 0 10px!important}
+  </style><style>
+@keyframes textShine{to{background-position:200% center}}
+.shineText{background:linear-gradient(90deg,#8a6d2f,#c9a45c,#fff3c4,#ffffff,#c9a45c,#8a6d2f)!important;background-size:200% auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:textShine 2.2s linear infinite!important;font-weight:900!important}
+</style>
+<script>
+(function(){
+function shine(){
+document.querySelectorAll('h1,h2,h3,p,span,div').forEach(function(el){
+if(el.children.length>0)return;
+var t=el.textContent.trim();
+if(t.length<=30&&(t.indexOf('ملوك الترفيه')>-1||t.indexOf('فالكون')>-1))el.classList.add('shineText');
+});
+}
+shine();setInterval(shine,1000);
+})();
+</script><style>
+.s<style>
+@keyframes silverShine{to{background-position:200% center}}
+.falconSilver{background:linear-gradient(90deg,#8b949e,#d7dde3,#ffffff,#eef2f5,#ffffff,#d7dde3,#8b949e)!important;background-size:200% auto!important;animation:silverShine 2s linear infinite!important;color:#111!important;-webkit-text-fill-color:#111!important;border:1.5px solid #ffffff!important;box-shadow:0 0 18px rgba(220,228,235,.75)!important;font-weight:900!important}
+.falconSilver *{color:#111!important;-webkit-text-fill-color:#111!important;background:none!important}
+</style>
+<script>
+(function(){
+function fix(){
+document.querySelectorAll('h1,h2,h3,p,span,div,button,a').forEach(function(el){
+if(el.textContent.trim()=='فالكون'){el.classList.remove('shineText','silverText');el.classList.add('falconSilver')}
+});
+}
+fix();setInterval(fix,400);
+})();
+</script><style>
+.falconClear{background:#0a0a0a!important;color:#f4f7fa!important;-webkit-text-fill-color:#f4f7fa!important;font-size:27px!important;font-weight:900!important;letter-spacing:1px!important;border:2px solid #d7dde3!important;box-shadow:0 0 16px rgba(215,221,227,.65),inset 0 0 12px rgba(215,221,227,.25)!important;text-shadow:0 0 8px rgba(255,255,255,.9),0 0 18px rgba(192,199,206,.8)!important;animation:none!important}
+.falconClear *{color:#f4f7fa!important;-webkit-text-fill-color:#f4f7fa!important;background:none!important;text-shadow:inherit!important}
+</style>
+<script>
+(function(){
+function fix(){
+document.querySelectorAll('h1,h2,h3,p,span,div,button,a').forEach(function(el){
+if(el.textContent.trim()=='فالكون'){el.classList.remove('shineText','silverText','falconSilver');el.classList.add('falconClear')}
+});
+}
+fix();setInterval(fix,300);
+})();
+</script><style>
+.softIcon{filter:saturate(.65) brightness(.92) contrast(.95)!important;box-shadow:none!important}
+.softLabel{background:#1c1f22!important;color:#cfd6dc!important;-webkit-text-fill-color:#cfd6dc!important;border:1px solid #4a5158!important;box-shadow:none!important;text-shadow:none!important;animation:none!important}
+</style>
+<script>
+(function(){
+function soft(){
+document.querySelectorAll('.card').forEach(function(card){
+if(card.innerText.indexOf('VIP')==-1){
+var img=card.querySelector('img');
+if(img)img.classList.add('softIcon');
+}
+});
+document.querySelectorAll('h1,h2,h3,p,span,div,button,a').forEach(function(el){
+var t=el.textContent.trim();
+if(t.length<=25&&t.indexOf('عادية')>-1)el.classList.add('softLabel');
+});
+}
+soft();setInterval(soft,600);
+})();
+  </script><style>
+.cart{will-change:transform}
+</style>
+<script>
+(function(){
+for(var i=1;i<10000;i++){clearInterval(i)}
+var box=document.getElementById('myCart');
+if(box){
+new MutationObserver(function(){
+if(box.style.display=='none'||box.querySelector('.backBtn'))return;
+var top=document.createElement('button');
+top.className='backBtn';
+top.innerHTML='➜ رجوع للباقات';
+top.style.cssText='width:100%;background:transparent;color:#ffe9a8;border:1.5px solid #c9a45c;padding:12px;border-radius:12px;font-size:16px;font-weight:900;margin-bottom:12px';
+top.onclick=function(){box.style.display='none'};
+box.insertBefore(top,box.firstChild);
+var bottom=top.cloneNode(true);
+bottom.onclick=top.onclick;
+bottom.style.margin='10px 0 0';
+box.appendChild(bottom);
+}).observe(box,{childList:true,attributes:true,attributeFilter:['style']});
+}
+})();
+  </script><style>
+@keyframes vipShine{to{background-position:200% center}}
+.vipGold{background:linear-gradient(90deg,#8a6d2f,#c9a45c,#fff3c4,#ffffff,#c9a45c,#8a6d2f)!important;background-size:200% auto!important;animation:vipShine 2.2s linear infinite!important;color:#111!important;-webkit-text-fill-color:#111!important;border:2px solid #ffe9a8!important;box-shadow:0 0 20px rgba(227,200,120,.8)!important;font-weight:900!important}
+.vipGold *{color:#111!important;-webkit-text-fill-color:#111!important;background:none!important}
+</style>
+<script>
+document.querySelectorAll('h1,h2,h3,p,span,div,button,a').forEach(function(el){
+if(el.textContent.trim()=='باقات VIP')el.classList.add('vipGold');
+});
+</script><script>
+(function(){
+document.querySelectorAll('h1,h2,h3,p,span,div,button,a').forEach(function(el){
+if(el.textContent.trim()=='باقات VIP'){
+var target=el;
+for(var i=0;i<3&&target.parentElement;i++){
+if(target.parentElement.textContent.trim()=='باقات VIP')target=target.parentElement;else break;
+}
+target.classList.add('vipGold');
+target.style.setProperty('background','linear-gradient(90deg,#8a6d2f,#c9a45c,#fff3c4,#ffffff,#c9a45c,#8a6d2f)','important');
+target.style.setProperty('background-size','200% auto','important');
+target.style.setProperty('color','#111','important');
+}
+if(el.textContent.indexOf('وضع')>-1&&el.textContent.indexOf('التنين')>-1&&el.textContent.length<20){
+var bar=el;
+for(var j=0;j<5&&bar.parentElement;j++){
+bar=bar.parentElement;
+if(bar.querySelectorAll('button').length>=4)break;
+}
+
+
+bar.style.setProperty('display','none','important');
+});
+})();
+</script>
+<script>
+});
+})();
+</script>
+<script>
+document.querySelectorAll('div').forEach(function(d){
+if(d.children.length==0&&d.textContent.trim()=='لا تنسى الصلاة على النبي ﷺ'){
+d.innerHTML='<span id="zzP" style="display:inline-block">لا تنسى الصلاة على النبي ﷺ</span>';
+}
+});
+var zzP=document.getElementById('zzP');
+if(zzP)setInterval(function(){
+zzP.style.transform='translateX('+(Math.sin(Date.now()/400)*45)+'px)';
+},30);
+var zzB2=document.querySelectorAll('.banner');
+var zzI2=0;
+function zzShow(){
+zzB2.forEach(function(x,i){x.style.display=(i==zzI2?'block':'none')});
+zzI2=(zzI2+1)%zzB2.length;
+}
+if(zzB2.length){zzShow();setInterval(zzShow,3000);}
+</script>
+<style>@keyframes vipPulse{0%,100%{text-shadow:0 0 8px #FFD700}50%{text-shadow:0 0 25px #FFD700,0 0 45px #FFAA00}}</style><script>setInterval(()=>{document.querySelectorAll('*').forEach(e=>{if(e.children.length==0&&e.textContent.includes('باقات VIP')){e.style.color='#FFD700';e.style.fontWeight='bold';e.style.animation='vipPulse 1s infinite'}})},500)</script><script>setInterval(()=>{document.querySelectorAll('*').forEach(e=>{if(e.textContent.includes('باقات VIP')&&e.textContent.length<30){e.style.color='#FFD700';e.style.fontWeight='bold';e.style.animation='vipPulse 1s infinite';e.querySelectorAll('*').forEach(c=>c.style.color='#FFD700')}})},500)</script><script>setInterval(()=>{[...document.body.childNodes].forEach(n=>{if(n.nodeType==3&&/poses|setInterval|وضع التنين|\{i\+1\}|^\s*ع\s*$/.test(n.textContent))n.remove()});document.querySelectorAll('button').forEach(b=>{if((b.getAttribute('onclick')||'').includes('DragonPose')||b.textContent.includes('{i+1}'))b.remove()})},300)</script><script>setInterval(()=>{document.querySelectorAll('*').forEach(e=>{if(e.textContent.includes('باقات VIP')&&e.textContent.length<30){e.style.setProperty('color','#FFD700','important');e.style.setProperty('-webkit-text-fill-color','#FFD700','important');e.style.setProperty('background-image','none','important');e.style.fontWeight='bold';e.style.animation='vipPulse 1s infinite'}})},500)</script><script>setInterval(()=>{let a=[...document.querySelectorAll('a,button,li,div,span')].filter(e=>e.textContent.trim()=='🏆 كأس العالم');if(a.length)a[a.length-1].textContent='متجر ابو يوسف'},500)</script><script>setInterval(()=>{let a=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&!['SCRIPT','STYLE'].includes(e.tagName)&&e.textContent.includes('كأس العالم'));if(a.length){let e=a[a.length-1];e.textContent=e.textContent.replace('🏆','').replace('كأس العالم','متجر ابو يوسف')}},500)</script><script>setInterval(()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),a=[],n;while(n=w.nextNode()){if(n.parentElement&&!['SCRIPT','STYLE'].includes(n.parentElement.tagName)&&n.textContent.includes('كأس العالم'))a.push(n)}if(a.length){let t=a[a.length-1];t.textContent=t.textContent.replace('🏆','').replace('كأس العالم','متجر ابو يوسف')}},500)</script><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@900&display=swap" rel="stylesheet"><script>setInterval(()=>{document.querySelectorAll('*').forEach(e=>{if(e.style&&e.style.fontSize=='30px'&&e.id!='abuY'){e.style.fontSize='';e.style.fontFamily='';e.style.background='';e.style.webkitTextFillColor='';e.style.filter=''}});let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),a=[],n;while(n=w.nextNode()){if(n.parentElement&&!['SCRIPT','STYLE'].includes(n.parentElement.tagName)&&n.textContent.includes('متجر ابو يوسف'))a.push(n)}if(a.length){let t=a[a.length-1];if(t.parentElement.id!='abuY'){let s=document.createElement('span');s.id='abuY';t.parentNode.insertBefore(s,t);s.appendChild(t)}let e=document.getElementById('abuY');e.style.cssText="font-family:'Cairo',sans-serif;font-weight:800;font-size:21px;color:#fff;-webkit-text-fill-color:#fff;background:none;filter:none;border-bottom:2px solid #FFD700;padding-bottom:3px"}},300)</script><script>setInterval(()=>{let e=document.getElementById('abuY');if(e){e.style.setProperty('animation','none','important');let p=e.parentElement;while(p&&p!=document.body){p.style.setProperty('animation','none','important');p=p.parentElement}}},300)</script><style>#abuY,*:has(#abuY){animation:none!important;transition:none!important;transform:none!important;opacity:1!important}</style><style>@keyframes abuPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}#abuY{display:inline-block!important;font-family:'Cairo',sans-serif!important;font-weight:900!important;font-size:23px!important;color:#FFD700!important;-webkit-text-fill-color:#FFD700!important;background:none!important;border-bottom:2px solid #FFD700!important;text-shadow:0 0 12px rgba(255,215,0,.55)!important;animation:abuPulse 2.4s ease-in-out infinite!important}</style><style>#abuY{color:#A98A5F!important;-webkit-text-fill-color:#A98A5F!important;border-bottom-color:#A98A5F!important;text-shadow:0 0 8px rgba(169,138,95,.35)!important}</style><style>.grayLink{color:#9AA0A6!important;-webkit-text-fill-color:#9AA0A6!important;font-family:'Cairo',sans-serif!important;font-weight:600!important;font-size:17px!important;animation:none!important;text-shadow:none!important}</style>
+<script>setInterval(()=>{let list=['باقات VIP','فالكون','باقات عادية','آراء العملاء','سياسة الاسترجاع','DRAGON STORE 2026 ©'];list.forEach(txt=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),a=[],n;while(n=w.nextNode()){if(n.parentElement&&!['SCRIPT','STYLE'].includes(n.parentElement.tagName)&&n.textContent.trim()==txt)a.push(n)}if(a.length){let t=a[a.length-1];if(!t.parentElement.classList.contains('grayLink')){let s=document.createElement('span');s.className='grayLink';t.parentNode.insertBefore(s,t);s.appendChild(t)}}})},500)</script>
+<script>setInterval(()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),a=[],n;while(n=w.nextNode()){if(n.parentElement&&!['SCRIPT','STYLE'].includes(n.parentElement.tagName)&&n.textContent.includes('متجر ابو يوسف'))a.push(n)}if(a.length){let e=a[a.length-1].parentElement;e.style.fontFamily="'Cairo',sans-serif";e.style.fontWeight='900';e.style.fontSize='30px';e.style.background='linear-gradient(180deg,#FFF3B0,#FFD700 45%,#B8860B)';e.style.webkitBackgroundClip='text';e.style.backgroundClip='text';e.style.webkitTextFillColor='transparent';e.style.filter='drop-shadow(0 2px 6px rgba(255,215,0,.45))'}},500)</script><script>setInterval(()=>{let a=[...document.querySelectorAll('*')].filter(e=>e.textContent.includes('باقات')&&e.textContent.includes('VIP')&&e.textContent.trim().length<20);if(a.length){let e=a[a.length-1];[e,...e.querySelectorAll('*')].forEach(x=>{x.style.setProperty('color','#9AA0A6','important');x.style.setProperty('-webkit-text-fill-color','#9AA0A6','important');x.style.setProperty('animation','none','important')})}let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(n.parentElement&&!['SCRIPT','STYLE'].includes(n.parentElement.tagName)&&n.textContent.includes('DRAGON STORE')){n.textContent=n.textContent.replace('2026','2027');let e=n.parentElement;[e,...e.querySelectorAll('*')].forEach(x=>{x.style.setProperty('color','#9AA0A6','important');x.style.setProperty('-webkit-text-fill-color','#9AA0A6','important')})}}},200)</script><script>function waFix(u){try{let x=new URL(u),p=(x.searchParams.get('phone')||'').replace(/\D/g,''),t=x.searchParams.get('text')||'';return 'https://wa.me/'+p+(t?'?text='+encodeURIComponent(t):'')}catch(e){return u}}setInterval(()=>{document.querySelectorAll('a[href^="whatsapp:"]').forEach(a=>a.href=waFix(a.href))},300);document.addEventListener('click',e=>{let el=e.target.closest('[onclick]');if(el){let m=(el.getAttribute('onclick')||'').match(/whatsapp:\/\/[^'"]+/);if(m){e.preventDefault();e.stopPropagation();window.open(waFix(m[0]),'_blank')}}},true)</script><script>document.addEventListener('click',e=>{let hit=e.composedPath().some(el=>el.nodeType==1&&/whats|واتس/i.test((el.className||'')+' '+(el.id||'')+' '+((el.textContent||'').trim().length<40?el.textContent:'')));if(!hit)return;let code=[...document.scripts].map(s=>s.textContent).join(' ');let m=code.match(/(?:phone=|wa\.me\/)(\+?\d{9,15})/);if(m){e.preventDefault();e.stopPropagation();window.open('https://wa.me/'+m[1].replace(/\D/g,''),'_blank')}},true)</script>
